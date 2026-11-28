@@ -5,11 +5,11 @@ package.name = froggame
 package.domain = org.example
 
 source.dir = .
-source.include_exts = png,jpg,kv,atlas,wav,ogg,mp3
+source.include_exts = py,png,jpg,kv,atlas,wav,ogg,mp3
 
 version = 0.1
 
-requirements = python3,pygame-ce
+requirements = python3,pygame
 
 orientation = landscape
 fullscreen = 1
