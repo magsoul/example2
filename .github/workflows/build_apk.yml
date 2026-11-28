@@ -27,11 +27,12 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev libltdl-dev clang lld
+          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev libltdl-dev clang lld automake autopoint gettext
 
-      - name: Install buildozer and cython
+      - name: Install Buildozer and Cython
         run: |
-          pip install --upgrade pip wheel setuptools "cython<3.0" buildozer
+          python -m pip install --upgrade pip wheel setuptools
+          python -m pip install "cython<3.0" buildozer
 
       - name: Build APK with Buildozer
         run: |
@@ -43,3 +44,4 @@ jobs:
         with:
           name: android-apk
           path: bin/*.apk
+          if-no-files-found: warn
