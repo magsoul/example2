@@ -14,6 +14,9 @@ requirements = python3==3.10.12,hostpython3==3.10.12,pygame
 orientation = portrait
 fullscreen = 1
 
+presplash.colour = #000000
+presplash.filename = %(source.dir)s/black.png
+
 android.accept_sdk_license = True
 android.api = 33
 android.minapi = 24
