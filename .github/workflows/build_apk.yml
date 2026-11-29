@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -15,6 +16,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      - name: Create black presplash image
+        run: |
+          python -c "import zlib, struct; chunk=lambda t,d: struct.pack('!I',len(d))+t+d+struct.pack('!I',zlib.crc32(t+d)&0xffffffff); open('black.png','wb').write(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('!IIBBBBB',1,1,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(b'\x00\x00\x00\x00'))+chunk(b'IEND',b''))"
 
       - name: Cache Buildozer
         uses: actions/cache@v4
