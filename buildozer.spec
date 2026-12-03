@@ -1,17 +1,17 @@
 [app]
 
-title = Frog Game
+title = 12321
 package.name = froggame
 package.domain = org.example
 
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,wav,ogg,mp3
 
-version = 0.1
+version = 0.2
 
 requirements = python3==3.10.12,hostpython3==3.10.12,pygame
 
-orientation = portrait
+orientation = all
 fullscreen = 1
 
 presplash.colour = #000000
